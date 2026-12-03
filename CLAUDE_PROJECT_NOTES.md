@@ -186,3 +186,5 @@ Added Web Speech API TTS to the flashcard screen in `picture-games/index.html`. 
 
 ## Battle Teams — Topic Search
 Added 🔍 topic search input to `battle-teams/index.html` (was already present in Battleships, Blockbusters, Noughts-Crosses). Input calls `qFilterTopics()` which shows/hides `.qf-check-label` elements based on text match.
+
+- **December 2026**: Added `survey-showdown-holiday` (toolkit). Family-Feud style Survey Showdown adapted from the standalone 'Wishes & Hypotheticals' TPT build: same engine and paper/purple theme, but QUESTIONS now carry a bank key in `type` (H1–H7 = Higher Level holiday creative-writing stories, L1–L5 = Lower Level) plus a `BANKS` label map; the title screen picks one bank or All Higher / All Lower. 60 questions (5 per bank, 5 answers summing to 100). Self-contained file with its own fixed question bank (not questions.js / sheet-loader). Added a ⌂ HOME link beside the FULL button. Linked in the toolkit grid in `index.html` after Star Hunt Jr.
