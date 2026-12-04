@@ -1459,11 +1459,15 @@ button[style*="rgba(255,255,255,0.35)"]{color:#16130f !important;border-color:#1
       <button class="mode-btn" data-bank="H5" onclick="selectMode('H5')">Higher 5 · Mount Kinabalu</button>
       <button class="mode-btn" data-bank="H6" onclick="selectMode('H6')">Higher 6 · Tromsø</button>
       <button class="mode-btn" data-bank="H7" onclick="selectMode('H7')">Higher 7 · Saint-Malo</button>
+      <button class="mode-btn" data-bank="H8" onclick="selectMode('H8')">Higher 8 · Monteverde</button>
       <button class="mode-btn" data-bank="L1" onclick="selectMode('L1')">Lower 1 · Coral Lantern</button>
       <button class="mode-btn" data-bank="L2" onclick="selectMode('L2')">Lower 2 · Satay Stall</button>
       <button class="mode-btn" data-bank="L3" onclick="selectMode('L3')">Lower 3 · Canopy Bridge</button>
       <button class="mode-btn" data-bank="L4" onclick="selectMode('L4')">Lower 4 · Library</button>
       <button class="mode-btn" data-bank="L5" onclick="selectMode('L5')">Lower 5 · Gombak Monkey</button>
+      <button class="mode-btn" data-bank="L6" onclick="selectMode('L6')">Lower 6 · Paper Crane</button>
+      <button class="mode-btn" data-bank="L7" onclick="selectMode('L7')">Lower 7 · Sun Llama</button>
+      <button class="mode-btn" data-bank="L8" onclick="selectMode('L8')">Lower 8 · Ice Fox</button>
       <button class="mode-btn" data-bank="allH" onclick="selectMode('allH')">⭐ All Higher</button>
       <button class="mode-btn" data-bank="allL" onclick="selectMode('allL')">⭐ All Lower</button>
       </div>
@@ -1575,7 +1579,7 @@ button[style*="rgba(255,255,255,0.35)"]{color:#16130f !important;border-color:#1
 // • type:  Any short label e.g. "1st", "2nd", "present", "past" - shown as a badge
 // • answers: 4-6 items, points should add up to ~100, highest first
 // ════════════════════════════════════════════════════════════════════════════════
-const BANKS = {"H1": "Higher 1 · Sentul Depot", "H2": "Higher 2 · Saltwater & Static", "H3": "Higher 3 · George Town", "H4": "Higher 4 · Old Malacca", "H5": "Higher 5 · Mount Kinabalu", "H6": "Higher 6 · Tromsø", "H7": "Higher 7 · Saint-Malo", "L1": "Lower 1 · Coral Lantern", "L2": "Lower 2 · Satay Stall", "L3": "Lower 3 · Canopy Bridge", "L4": "Lower 4 · Library", "L5": "Lower 5 · Gombak Monkey"};
+const BANKS = {"H1": "Higher 1 · Sentul Depot", "H2": "Higher 2 · Saltwater & Static", "H3": "Higher 3 · George Town", "H4": "Higher 4 · Old Malacca", "H5": "Higher 5 · Mount Kinabalu", "H6": "Higher 6 · Tromsø", "H7": "Higher 7 · Saint-Malo", "H8": "Higher 8 · Monteverde", "L1": "Lower 1 · Coral Lantern", "L2": "Lower 2 · Satay Stall", "L3": "Lower 3 · Canopy Bridge", "L4": "Lower 4 · Library", "L5": "Lower 5 · Gombak Monkey", "L6": "Lower 6 · Paper Crane", "L7": "Lower 7 · Sun Llama", "L8": "Lower 8 · Ice Fox"};
 const QUESTIONS = [
   {"q": "Name something you'd find in an abandoned railway station", "type": "H1", "answers": [{"text": "Old trains", "pts": 32}, {"text": "Rust", "pts": 22}, {"text": "Graffiti", "pts": 18}, {"text": "Rats", "pts": 16}, {"text": "Cobwebs", "pts": 12}]},
   {"q": "Name a sound that would scare you in an empty building at night", "type": "H1", "answers": [{"text": "Footsteps", "pts": 34}, {"text": "A creaking door", "pts": 24}, {"text": "Whispering", "pts": 18}, {"text": "A scream", "pts": 14}, {"text": "Breaking glass", "pts": 10}]},
@@ -1612,6 +1616,11 @@ const QUESTIONS = [
   {"q": "Name something dangerous in a storm at sea", "type": "H7", "answers": [{"text": "Big waves", "pts": 36}, {"text": "Rocks", "pts": 24}, {"text": "Lightning", "pts": 18}, {"text": "Strong wind", "pts": 14}, {"text": "Fog", "pts": 8}]},
   {"q": "Name a job that rescues people", "type": "H7", "answers": [{"text": "Firefighter", "pts": 34}, {"text": "Lifeguard", "pts": 24}, {"text": "Police", "pts": 18}, {"text": "Paramedic", "pts": 14}, {"text": "Coastguard", "pts": 10}]},
   {"q": "Name something you'd smell at the seaside", "type": "H7", "answers": [{"text": "Salt water", "pts": 34}, {"text": "Fish", "pts": 26}, {"text": "Seaweed", "pts": 18}, {"text": "Sunscreen", "pts": 12}, {"text": "Food stalls", "pts": 10}]},
+  {"q": "Name something you'd see in a rainforest", "type": "H8", "answers": [{"text": "Trees", "pts": 30}, {"text": "Monkeys", "pts": 24}, {"text": "Snakes", "pts": 18}, {"text": "Birds", "pts": 16}, {"text": "Frogs", "pts": 12}]},
+  {"q": "Name something people steal from forests", "type": "H8", "answers": [{"text": "Wood", "pts": 32}, {"text": "Animals", "pts": 26}, {"text": "Rare plants", "pts": 20}, {"text": "Birds' eggs", "pts": 12}, {"text": "Honey", "pts": 10}]},
+  {"q": "Name an insect that can fly", "type": "H8", "answers": [{"text": "Bee", "pts": 30}, {"text": "Butterfly", "pts": 26}, {"text": "Mosquito", "pts": 20}, {"text": "Fly", "pts": 14}, {"text": "Dragonfly", "pts": 10}]},
+  {"q": "Name something you'd take on a school field trip", "type": "H8", "answers": [{"text": "Water bottle", "pts": 30}, {"text": "Notebook", "pts": 24}, {"text": "Snacks", "pts": 20}, {"text": "Camera", "pts": 14}, {"text": "Hat", "pts": 12}]},
+  {"q": "Name a smell you'd notice in a forest", "type": "H8", "answers": [{"text": "Wet leaves", "pts": 30}, {"text": "Flowers", "pts": 24}, {"text": "Mud", "pts": 20}, {"text": "Rain", "pts": 14}, {"text": "Pine", "pts": 12}]},
   {"q": "Name a sea animal", "type": "L1", "answers": [{"text": "Fish", "pts": 30}, {"text": "Shark", "pts": 24}, {"text": "Octopus", "pts": 18}, {"text": "Turtle", "pts": 16}, {"text": "Jellyfish", "pts": 12}]},
   {"q": "Name something you take to the beach", "type": "L1", "answers": [{"text": "Towel", "pts": 30}, {"text": "Bucket and spade", "pts": 24}, {"text": "Sunscreen", "pts": 18}, {"text": "Ball", "pts": 16}, {"text": "Snacks", "pts": 12}]},
   {"q": "Name something you can build with sand", "type": "L1", "answers": [{"text": "Sandcastle", "pts": 50}, {"text": "Tunnel", "pts": 16}, {"text": "Moat", "pts": 14}, {"text": "Mermaid", "pts": 10}, {"text": "Car", "pts": 10}]},
@@ -1637,6 +1646,21 @@ const QUESTIONS = [
   {"q": "Name a scary animal", "type": "L5", "answers": [{"text": "Tiger", "pts": 30}, {"text": "Snake", "pts": 26}, {"text": "Crocodile", "pts": 18}, {"text": "Lizard", "pts": 14}, {"text": "Shark", "pts": 12}]},
   {"q": "Name something you find at Grandma's house", "type": "L5", "answers": [{"text": "Food", "pts": 34}, {"text": "Old photos", "pts": 22}, {"text": "Garden", "pts": 18}, {"text": "Cat", "pts": 14}, {"text": "Toys", "pts": 12}]},
   {"q": "Name something soft", "type": "L5", "answers": [{"text": "Pillow", "pts": 32}, {"text": "Cloud", "pts": 22}, {"text": "Teddy bear", "pts": 20}, {"text": "Cotton candy", "pts": 14}, {"text": "Blanket", "pts": 12}]},
+  {"q": "Name something you can make with paper", "type": "L6", "answers": [{"text": "Paper plane", "pts": 32}, {"text": "Boat", "pts": 22}, {"text": "Crane", "pts": 18}, {"text": "Hat", "pts": 16}, {"text": "Fan", "pts": 12}]},
+  {"q": "Name something you'd see in Japan", "type": "L6", "answers": [{"text": "Temples", "pts": 28}, {"text": "Sushi", "pts": 24}, {"text": "Cherry blossoms", "pts": 20}, {"text": "Mount Fuji", "pts": 16}, {"text": "Bullet trains", "pts": 12}]},
+  {"q": "Name an animal that can fly", "type": "L6", "answers": [{"text": "Bird", "pts": 38}, {"text": "Bat", "pts": 22}, {"text": "Butterfly", "pts": 18}, {"text": "Bee", "pts": 12}, {"text": "Dragon", "pts": 10}]},
+  {"q": "Name something shiny", "type": "L6", "answers": [{"text": "Gold", "pts": 30}, {"text": "Mirror", "pts": 24}, {"text": "Diamond", "pts": 20}, {"text": "Foil", "pts": 14}, {"text": "Coins", "pts": 12}]},
+  {"q": "Name something you'd find on a roof", "type": "L6", "answers": [{"text": "Tiles", "pts": 30}, {"text": "Birds", "pts": 24}, {"text": "Leaves", "pts": 18}, {"text": "Chimney", "pts": 16}, {"text": "Cat", "pts": 12}]},
+  {"q": "Name an animal that lives on a farm", "type": "L7", "answers": [{"text": "Cow", "pts": 30}, {"text": "Chicken", "pts": 24}, {"text": "Goat", "pts": 20}, {"text": "Sheep", "pts": 14}, {"text": "Horse", "pts": 12}]},
+  {"q": "Name a musical instrument you blow", "type": "L7", "answers": [{"text": "Recorder", "pts": 32}, {"text": "Whistle", "pts": 24}, {"text": "Trumpet", "pts": 20}, {"text": "Flute", "pts": 14}, {"text": "Harmonica", "pts": 10}]},
+  {"q": "Name something that keeps you warm", "type": "L7", "answers": [{"text": "Blanket", "pts": 34}, {"text": "Jacket", "pts": 26}, {"text": "Hot drink", "pts": 18}, {"text": "Fire", "pts": 12}, {"text": "Scarf", "pts": 10}]},
+  {"q": "Name a kind of weather", "type": "L7", "answers": [{"text": "Rain", "pts": 32}, {"text": "Sunny", "pts": 26}, {"text": "Snow", "pts": 18}, {"text": "Wind", "pts": 14}, {"text": "Storm", "pts": 10}]},
+  {"q": "Name something you see in the sky", "type": "L7", "answers": [{"text": "Sun", "pts": 30}, {"text": "Clouds", "pts": 26}, {"text": "Birds", "pts": 18}, {"text": "Rainbow", "pts": 14}, {"text": "Aeroplane", "pts": 12}]},
+  {"q": "Name something cold", "type": "L8", "answers": [{"text": "Ice", "pts": 34}, {"text": "Ice cream", "pts": 26}, {"text": "Snow", "pts": 18}, {"text": "Fridge", "pts": 12}, {"text": "Cold water", "pts": 10}]},
+  {"q": "Name a hot drink", "type": "L8", "answers": [{"text": "Hot chocolate", "pts": 32}, {"text": "Milo", "pts": 26}, {"text": "Tea", "pts": 20}, {"text": "Coffee", "pts": 14}, {"text": "Soup", "pts": 8}]},
+  {"q": "Name an animal that lives where it's snowy", "type": "L8", "answers": [{"text": "Polar bear", "pts": 34}, {"text": "Penguin", "pts": 26}, {"text": "Arctic fox", "pts": 18}, {"text": "Reindeer", "pts": 12}, {"text": "Seal", "pts": 10}]},
+  {"q": "Name something you'd wear on a cold night", "type": "L8", "answers": [{"text": "Jacket", "pts": 34}, {"text": "Socks", "pts": 22}, {"text": "Scarf", "pts": 18}, {"text": "Gloves", "pts": 14}, {"text": "Hat", "pts": 12}]},
+  {"q": "Name something that glows in the dark", "type": "L8", "answers": [{"text": "Moon", "pts": 30}, {"text": "Stars", "pts": 26}, {"text": "Torch", "pts": 18}, {"text": "Fireflies", "pts": 14}, {"text": "Glow stick", "pts": 12}]},
 ];
 
 // ─── GAME STATE ───────────────────────────────────────────────────────────────
