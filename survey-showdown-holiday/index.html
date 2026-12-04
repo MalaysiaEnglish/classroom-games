@@ -1468,6 +1468,10 @@ button[style*="rgba(255,255,255,0.35)"]{color:#16130f !important;border-color:#1
       <button class="mode-btn" data-bank="L6" onclick="selectMode('L6')">Lower 6 · Paper Crane</button>
       <button class="mode-btn" data-bank="L7" onclick="selectMode('L7')">Lower 7 · Sun Llama</button>
       <button class="mode-btn" data-bank="L8" onclick="selectMode('L8')">Lower 8 · Ice Fox</button>
+      <button class="mode-btn" data-bank="L9" onclick="selectMode('L9')">Lower 9 · Runaway Kite</button>
+      <button class="mode-btn" data-bank="L10" onclick="selectMode('L10')">Lower 10 · Missing Mooncakes</button>
+      <button class="mode-btn" data-bank="L11" onclick="selectMode('L11')">Lower 11 · Zoo Voice Swap</button>
+      <button class="mode-btn" data-bank="L12" onclick="selectMode('L12')">Lower 12 · Green Bottle</button>
       <button class="mode-btn" data-bank="allH" onclick="selectMode('allH')">⭐ All Higher</button>
       <button class="mode-btn" data-bank="allL" onclick="selectMode('allL')">⭐ All Lower</button>
       </div>
@@ -1579,7 +1583,7 @@ button[style*="rgba(255,255,255,0.35)"]{color:#16130f !important;border-color:#1
 // • type:  Any short label e.g. "1st", "2nd", "present", "past" - shown as a badge
 // • answers: 4-6 items, points should add up to ~100, highest first
 // ════════════════════════════════════════════════════════════════════════════════
-const BANKS = {"H1": "Higher 1 · Sentul Depot", "H2": "Higher 2 · Saltwater & Static", "H3": "Higher 3 · George Town", "H4": "Higher 4 · Old Malacca", "H5": "Higher 5 · Mount Kinabalu", "H6": "Higher 6 · Tromsø", "H7": "Higher 7 · Saint-Malo", "H8": "Higher 8 · Monteverde", "L1": "Lower 1 · Coral Lantern", "L2": "Lower 2 · Satay Stall", "L3": "Lower 3 · Canopy Bridge", "L4": "Lower 4 · Library", "L5": "Lower 5 · Gombak Monkey", "L6": "Lower 6 · Paper Crane", "L7": "Lower 7 · Sun Llama", "L8": "Lower 8 · Ice Fox"};
+const BANKS = {"H1": "Higher 1 · Sentul Depot", "H2": "Higher 2 · Saltwater & Static", "H3": "Higher 3 · George Town", "H4": "Higher 4 · Old Malacca", "H5": "Higher 5 · Mount Kinabalu", "H6": "Higher 6 · Tromsø", "H7": "Higher 7 · Saint-Malo", "H8": "Higher 8 · Monteverde", "L1": "Lower 1 · Coral Lantern", "L2": "Lower 2 · Satay Stall", "L3": "Lower 3 · Canopy Bridge", "L4": "Lower 4 · Library", "L5": "Lower 5 · Gombak Monkey", "L6": "Lower 6 · Paper Crane", "L7": "Lower 7 · Sun Llama", "L8": "Lower 8 · Ice Fox", "L9": "Lower 9 · Runaway Kite", "L10": "Lower 10 · Missing Mooncakes", "L11": "Lower 11 · Zoo Voice Swap", "L12": "Lower 12 · Green Bottle"};
 const QUESTIONS = [
   {"q": "Name something you'd find in an abandoned railway station", "type": "H1", "answers": [{"text": "Old trains", "pts": 32}, {"text": "Rust", "pts": 22}, {"text": "Graffiti", "pts": 18}, {"text": "Rats", "pts": 16}, {"text": "Cobwebs", "pts": 12}]},
   {"q": "Name a sound that would scare you in an empty building at night", "type": "H1", "answers": [{"text": "Footsteps", "pts": 34}, {"text": "A creaking door", "pts": 24}, {"text": "Whispering", "pts": 18}, {"text": "A scream", "pts": 14}, {"text": "Breaking glass", "pts": 10}]},
@@ -1661,6 +1665,26 @@ const QUESTIONS = [
   {"q": "Name an animal that lives where it's snowy", "type": "L8", "answers": [{"text": "Polar bear", "pts": 34}, {"text": "Penguin", "pts": 26}, {"text": "Arctic fox", "pts": 18}, {"text": "Reindeer", "pts": 12}, {"text": "Seal", "pts": 10}]},
   {"q": "Name something you'd wear on a cold night", "type": "L8", "answers": [{"text": "Jacket", "pts": 34}, {"text": "Socks", "pts": 22}, {"text": "Scarf", "pts": 18}, {"text": "Gloves", "pts": 14}, {"text": "Hat", "pts": 12}]},
   {"q": "Name something that glows in the dark", "type": "L8", "answers": [{"text": "Moon", "pts": 30}, {"text": "Stars", "pts": 26}, {"text": "Torch", "pts": 18}, {"text": "Fireflies", "pts": 14}, {"text": "Glow stick", "pts": 12}]},
+  {"q": "Name something you can fly in the sky", "type": "L9", "answers": [{"text": "Kite", "pts": 34}, {"text": "Aeroplane", "pts": 24}, {"text": "Balloon", "pts": 18}, {"text": "Paper plane", "pts": 14}, {"text": "Drone", "pts": 10}]},
+  {"q": "Name something you see at a beach", "type": "L9", "answers": [{"text": "Sand", "pts": 30}, {"text": "Sea", "pts": 26}, {"text": "Shells", "pts": 18}, {"text": "Umbrella", "pts": 14}, {"text": "Crabs", "pts": 12}]},
+  {"q": "Name a cheeky animal", "type": "L9", "answers": [{"text": "Monkey", "pts": 38}, {"text": "Cat", "pts": 22}, {"text": "Dog", "pts": 18}, {"text": "Parrot", "pts": 12}, {"text": "Squirrel", "pts": 10}]},
+  {"q": "Name a fruit you'd buy at a market", "type": "L9", "answers": [{"text": "Banana", "pts": 30}, {"text": "Mango", "pts": 24}, {"text": "Durian", "pts": 20}, {"text": "Watermelon", "pts": 14}, {"text": "Mangosteen", "pts": 12}]},
+  {"q": "Name a word you can use instead of \"said\"", "type": "L9", "answers": [{"text": "Shouted", "pts": 32}, {"text": "Whispered", "pts": 24}, {"text": "Asked", "pts": 20}, {"text": "Laughed", "pts": 14}, {"text": "Cried", "pts": 10}]},
+  {"q": "Name something a detective uses", "type": "L10", "answers": [{"text": "Magnifying glass", "pts": 36}, {"text": "Notebook", "pts": 22}, {"text": "Torch", "pts": 18}, {"text": "Camera", "pts": 14}, {"text": "Fingerprint kit", "pts": 10}]},
+  {"q": "Name a festival food", "type": "L10", "answers": [{"text": "Mooncake", "pts": 30}, {"text": "Ketupat", "pts": 24}, {"text": "Cake", "pts": 18}, {"text": "Dumplings", "pts": 16}, {"text": "Cookies", "pts": 12}]},
+  {"q": "Name something that could go missing at school", "type": "L10", "answers": [{"text": "Pencil", "pts": 32}, {"text": "Eraser", "pts": 24}, {"text": "Water bottle", "pts": 18}, {"text": "Homework", "pts": 14}, {"text": "Lunch box", "pts": 12}]},
+  {"q": "Name an animal that comes out at night", "type": "L10", "answers": [{"text": "Owl", "pts": 32}, {"text": "Bat", "pts": 26}, {"text": "Cat", "pts": 18}, {"text": "Civet", "pts": 12}, {"text": "Firefly", "pts": 12}]},
+  {"q": "Name something you'd find in a bakery", "type": "L10", "answers": [{"text": "Bread", "pts": 34}, {"text": "Cake", "pts": 26}, {"text": "Flour", "pts": 18}, {"text": "Oven", "pts": 12}, {"text": "Buns", "pts": 10}]},
+  {"q": "Name an animal you'd see at a zoo", "type": "L11", "answers": [{"text": "Lion", "pts": 30}, {"text": "Elephant", "pts": 26}, {"text": "Monkey", "pts": 20}, {"text": "Giraffe", "pts": 14}, {"text": "Tiger", "pts": 10}]},
+  {"q": "Name an animal noise", "type": "L11", "answers": [{"text": "Moo", "pts": 28}, {"text": "Woof", "pts": 26}, {"text": "Meow", "pts": 20}, {"text": "Roar", "pts": 16}, {"text": "Quack", "pts": 10}]},
+  {"q": "Name something that makes you laugh", "type": "L11", "answers": [{"text": "Jokes", "pts": 32}, {"text": "Tickling", "pts": 24}, {"text": "Cartoons", "pts": 20}, {"text": "Funny faces", "pts": 14}, {"text": "Friends", "pts": 10}]},
+  {"q": "Name an animal from Australia", "type": "L11", "answers": [{"text": "Kangaroo", "pts": 40}, {"text": "Koala", "pts": 28}, {"text": "Kookaburra", "pts": 12}, {"text": "Platypus", "pts": 10}, {"text": "Emu", "pts": 10}]},
+  {"q": "Name a sound word", "type": "L11", "answers": [{"text": "Bang", "pts": 30}, {"text": "Splash", "pts": 24}, {"text": "Pop", "pts": 20}, {"text": "Boom", "pts": 16}, {"text": "Crash", "pts": 10}]},
+  {"q": "Name something you'd find on a beach", "type": "L12", "answers": [{"text": "Shells", "pts": 32}, {"text": "Sand", "pts": 26}, {"text": "Bottles", "pts": 16}, {"text": "Crabs", "pts": 14}, {"text": "Seaweed", "pts": 12}]},
+  {"q": "Name something people keep as treasure", "type": "L12", "answers": [{"text": "Gold", "pts": 32}, {"text": "Photos", "pts": 22}, {"text": "Jewellery", "pts": 20}, {"text": "Coins", "pts": 16}, {"text": "Letters", "pts": 10}]},
+  {"q": "Name something you'd take into a dark cave", "type": "L12", "answers": [{"text": "Torch", "pts": 42}, {"text": "Rope", "pts": 20}, {"text": "Water", "pts": 16}, {"text": "Friend", "pts": 12}, {"text": "Map", "pts": 10}]},
+  {"q": "Name a way to send a message", "type": "L12", "answers": [{"text": "Phone", "pts": 34}, {"text": "Letter", "pts": 24}, {"text": "Email", "pts": 18}, {"text": "WhatsApp", "pts": 14}, {"text": "Bottle", "pts": 10}]},
+  {"q": "Name something you'd write in a letter to a stranger", "type": "L12", "answers": [{"text": "Your name", "pts": 32}, {"text": "Hello", "pts": 24}, {"text": "Your age", "pts": 18}, {"text": "Where you live", "pts": 14}, {"text": "A question", "pts": 12}]},
 ];
 
 // ─── GAME STATE ───────────────────────────────────────────────────────────────
